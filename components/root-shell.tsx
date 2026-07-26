@@ -16,6 +16,9 @@ const RootShell = ({
 }) => (
   <html
     lang={locale}
+    // Pre-paint script below adds "js" to this element before hydration
+    // runs (D-32) — expected, one-time mismatch, not a real bug.
+    suppressHydrationWarning
     className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
   >
     <body className="min-h-full flex flex-col">
